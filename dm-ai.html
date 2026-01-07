@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DM AI | Financial Assistant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+    /* --- AAPKA ASLI DESIGN - NO CHANGES --- */
+    *{box-sizing:border-box; margin:0; padding:0; font-family:'Inter',sans-serif;}
+    body{background:#f6f8fc; color:#0b1324; height:100vh; display:flex; flex-direction:column; overflow:hidden;}
+    .orb{position:fixed; width:400px; height:400px; border-radius:50%; filter:blur(90px); opacity:.2; z-index:-1;}
+    .orb.blue{background:#7aa2ff; top:-50px; left:-50px;}
+    .orb.purple{background:#c77dff; bottom:-50px; right:-50px;}
+    header{background:rgba(255,255,255,0.8); backdrop-filter:blur(20px); padding:15px 5%; display:flex; align-items:center; gap:20px; box-shadow:0 4px 10px rgba(0,0,0,0.05); z-index:10;}
+    header a{color:#5f7cff; font-size:22px; text-decoration:none;}
+    header h2{font-size:18px; font-weight:800; text-transform:uppercase;}
+    .bot-hero{text-align:center; padding:30px 20px; background:white; border-bottom:1px solid #eee;}
+    .robot-visual{font-size:70px; color:#5f7cff; filter:drop-shadow(0 10px 15px rgba(95,124,255,0.3)); transition: 0.3s;}
+    .floating{animation: float 3s infinite ease-in-out;}
+    .thinking{animation: shake 0.5s infinite; color: #c77dff;}
+    @keyframes float { 0%, 100% { transform:translateY(0); } 50% { transform:translateY(-15px); } }
+    @keyframes shake { 0% { transform: translateX(0); } 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-5px); } 100% { transform: translateX(0); } }
+    #chatBody{flex:1; overflow-y:auto; padding:20px 5%; display:flex; flex-direction:column; gap:15px;}
+    .msg{max-width:85%; padding:15px 20px; border-radius:20px; font-size:14px; line-height:1.6;}
+    .bot{background:white; color:#333; align-self:flex-start; border-bottom-left-radius:2px; border:1px solid #eee; box-shadow:0 5px 15px rgba(0,0,0,0.02);}
+    .user{background:linear-gradient(90deg,#5f7cff,#c77dff); color:white; align-self:flex-end; border-bottom-right-radius:2px; font-weight:600;}
+    .options-panel{background:white; padding:20px 5%; border-top:1px solid #eee; display:grid; grid-template-columns: 1fr 1fr; gap:10px; z-index:100;}
+    .opt-btn{background:#f9faff; border:1.5px solid #5f7cff; color:#5f7cff; padding:12px; border-radius:15px; font-size:13px; font-weight:700; cursor:pointer; text-align:center; transition:0.3s;}
+    .opt-btn:hover{background:#5f7cff; color:white;}
+    .opt-full{grid-column: 1 / -1; background: #000; color: white; border: none;}
+    .dots { display: inline-block; }
+    .dots:after { content: '.'; animation: dots 1s steps(5, end) infinite;}
+    @keyframes dots { 0%, 20% { content: '.'; } 40% { content: '..'; } 60% { content: '...'; } 80%, 100% { content: ''; } }
+</style>
+</head>
+<body>
+
+<div class="orb blue"></div><div class="orb purple"></div>
+
+<header>
+    <a href="home.html"><i class="fa-solid fa-arrow-left"></i></a>
+    <h2>DM AI Assistant</h2>
+</header>
+
+<div class="bot-hero">
+    <div id="botIcon" class="robot-visual floating"><i class="fa-solid fa-robot"></i></div>
+    <p id="botStatus" style="font-size:12px; color:#888; margin-top:10px; font-weight:600;">ACTIVE | SBI • HDFC • ICICI Partner</p>
+</div>
+
+<div id="chatBody">
+    <div class="msg bot">
+        Hello! I am your DM Financial Expert. <br><br>
+        Please select an option below to see how I can provide you financial relief for your dream home.
+    </div>
+</div>
+
+<div class="options-panel">
+    <div class="opt-btn" onclick="handleOption('SBI Home Loan Rates', 'sbi')">SBI Rates</div>
+    <div class="opt-btn" onclick="handleOption('HDFC Loan Offers', 'hdfc')">HDFC Offers</div>
+    <div class="opt-btn" onclick="handleOption('ICICI Bank Benefits', 'icici')">ICICI Benefits</div>
+    <div class="opt-btn" onclick="handleOption('Registration Discounts', 'discount')">Direct Relief</div>
+    <div class="opt-btn opt-full" onclick="handleOption('Call a Loan Expert', 'call')">Connect with Manager</div>
+</div>
+
+<script>
+    // AAPKA ASLI LOGIC - NO CHANGES
+    const chatBody = document.getElementById('chatBody');
+    const botIcon = document.getElementById('botIcon');
+    const botStatus = document.getElementById('botStatus');
+
+    function handleOption(text, type) {
+        chatBody.innerHTML += `<div class="msg user">${text}</div>`;
+        chatBody.scrollTop = chatBody.scrollHeight;
+
+        botIcon.classList.remove('floating');
+        botIcon.classList.add('thinking');
+        botStatus.innerHTML = `Bot is typing<span class="dots"></span>`;
+
+        let response = "";
+        if(type === 'sbi') {
+            response = "**SBI Special:** Current interest rate is **8.40%**. We offer a 50% waiver on processing fees for DM Real Estate clients.";
+        } else if(type === 'hdfc') {
+            response = "**HDFC Exclusive:** Rate starts at **8.35%**. You can get 'Instant Spot Sanction' within 24 hours through our portal.";
+        } else if(type === 'icici') {
+            response = "**ICICI Bank:** Enjoy **Zero Processing Fees** and a 100% digital loan process. Current rate: 8.50%.";
+        } else if(type === 'discount') {
+            response = "**Direct Relief:** Book this month and get a **2% Cash Discount** on the agreement value and a Free Modular Kitchen!";
+        } else if(type === 'call') {
+            response = "I have notified our Senior Finance Manager. You can also directly contact our desk at **+91 98765 43210**. He will assist you with the best bank deals.";
+        }
+
+        setTimeout(() => {
+            botIcon.classList.remove('thinking');
+            botIcon.classList.add('floating');
+            botStatus.innerHTML = `ACTIVE | SBI • HDFC • ICICI Partner`;
+            
+            chatBody.innerHTML += `<div class="msg bot">${response}</div>`;
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }, 1500);
+    }
+</script>
+</body>
+</html>

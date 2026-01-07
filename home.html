@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DM Real Estate | Marketplace</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+    /* PREMIUM THEME - NO DESIGN CHANGES */
+    *{box-sizing:border-box; margin:0; padding:0; font-family:'Inter',sans-serif;}
+    body{background:#f6f8fc; color:#0b1324; overflow-x:hidden; min-height:100vh;}
+    .orb{position:fixed; width:450px; height:450px; border-radius:50%; filter:blur(90px); opacity:.4; z-index:0;}
+    .orb.blue{background:#7aa2ff; top:-100px; left:-100px;}
+    .orb.purple{background:#c77dff; bottom:-100px; right:-100px;}
+    
+    nav{position:sticky; top:0; background:rgba(255,255,255,0.8); backdrop-filter:blur(20px); padding:15px 5%; display:flex; justify-content:space-between; align-items:center; box-shadow:0 4px 10px rgba(0,0,0,0.05); z-index:1000; border-bottom:1px solid rgba(255,255,255,0.3);}
+    nav h2{font-weight:800; color:#000; text-transform:uppercase; letter-spacing:1px;}
+    
+    .actions{display:flex; gap:12px;}
+    .nav-btn{padding:10px 18px; border-radius:12px; font-weight:bold; cursor:pointer; border:none; color:white; display:flex; align-items:center; gap:8px; text-decoration:none; font-size:14px;}
+    .ai-btn{background:#000; border:1px solid #c77dff;}
+    .sell-btn{background:linear-gradient(90deg,#5f7cff,#c77dff);}
+    
+    .logout-btn{background:#ff4757; color:white; border:none; padding:10px 15px; border-radius:12px; cursor:pointer; font-weight:bold; font-size:14px; transition: 0.3s;}
+    .logout-btn:hover{background:#ff6b81; transform: scale(1.05);}
+
+    .search-container{position:relative; max-width:600px; margin:30px auto 20px; padding:0 5%; z-index:10;}
+    .search-bar{width:100%; padding:18px 25px 18px 55px; border-radius:24px; border:1px solid rgba(255,255,255,0.9); background:rgba(255,255,255,0.8); backdrop-filter:blur(15px); font-size:16px; font-weight:600; outline:none; box-shadow:0 15px 35px rgba(0,0,0,0.05); transition:0.3s;}
+    .search-icon{position:absolute; left:75px; top:50%; transform:translateY(-50%); color:#5f7cff; font-size:20px;}
+    
+    .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:30px; padding:20px 5% 40px; position:relative; z-index:1;}
+    .card{background:rgba(255,255,255,0.7); backdrop-filter:blur(25px); border-radius:28px; overflow:hidden; border:1px solid rgba(255,255,255,0.5); transition:0.4s; position:relative;}
+    .card:hover{transform:translateY(-10px); box-shadow:0 20px 40px rgba(0,0,0,0.1);}
+    
+    .img-container{height:230px; overflow:hidden;}
+    .img-container img{width:100%; height:100%; object-fit:cover;}
+    
+    .body{padding:20px;}
+    .body h3{font-size:19px; font-weight:800; margin-bottom:6px;}
+    .body h2{color:#5f7cff; font-size:24px; font-weight:800; margin-bottom:18px;}
+    
+    .view-btn{text-decoration:none; color:#5f7cff; font-weight:700; border:2px solid #5f7cff; padding:8px 20px; border-radius:12px; display:inline-block;}
+    .wish-btn{position:absolute; top:15px; right:15px; background:white; border:none; width:42px; height:42px; border-radius:50%; cursor:pointer; box-shadow:0 4px 10px rgba(0,0,0,0.1); display:flex; align-items:center; justify-content:center;}
+    .wish-btn.active i{color:#ff4757;}
+</style>
+</head>
+<body>
+
+<div class="orb blue"></div><div class="orb purple"></div>
+
+<nav>
+    <h2>DM REAL ESTATE</h2>
+    <div class="actions">
+        <a href="dm-ai.html" class="nav-btn ai-btn"><i class="fa-solid fa-robot"></i> AI</a>
+        <a href="sell-info.html" class="nav-btn sell-btn"><i class="fa-solid fa-plus"></i> Sell</a>
+        <a href="wishlist.html" class="nav-btn" style="background:white; color:black; border:1px solid #ddd;"><i class="fa-solid fa-heart"></i></a>
+        <button class="logout-btn" onclick="userLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </div>
+</nav>
+
+<div class="search-container">
+    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+    <input type="text" id="searchInput" class="search-bar" placeholder="Search properties..." oninput="filterProperties()">
+</div>
+
+<div class="grid" id="propertyGrid"></div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+<script src="firebase-logic.js"></script>
+
+<script>
+    // LOGOUT LOGIC
+    function userLogout() {
+        firebase.auth().signOut().then(() => {
+            // Logout hone ke baad index.html (Login Page) par bhejega
+            window.location.href = "index.html"; 
+        }).catch((error) => {
+            console.error("Logout Error: ", error);
+        });
+    }
+
+    // Property Rendering Logic
+    const cities = ["Pune", "Mumbai", "Bangalore", "Delhi", "Hyderabad", "Chennai"];
+    const pexelsStock = [
+        "https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&w=800",
+        "https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=800",
+        "https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=800",
+        "https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg?auto=compress&cs=tinysrgb&w=800",
+        "https://images.pexels.com/photos/2102587/pexels-photo-2102587.jpeg?auto=compress&cs=tinysrgb&w=800",
+        "https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=800"
+    ];
+
+    const properties = [];
+    for(let i=1; i<=20; i++){
+        let priceVal = (i * 12 + 75); 
+        properties.push({ 
+            id: i, 
+            title: i % 2 === 0 ? "Elite Residency" : "Royal Heritage Villa", 
+            loc: cities[i % cities.length], 
+            price: priceVal >= 100 ? (priceVal/100).toFixed(2) + " Cr" : priceVal + " Lakh", 
+            image: pexelsStock[i % pexelsStock.length] 
+        });
+    }
+
+    let userWishlistIds = [];
+
+    function renderGrid(data) {
+        const grid = document.getElementById("propertyGrid");
+        if(!data || data.length === 0) { 
+            grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:100px; color:#888;">No results found.</div>`; 
+            return; 
+        }
+        grid.innerHTML = data.map(p => {
+            const isWished = userWishlistIds.includes(p.id.toString());
+            return `
+                <div class="card">
+                    <div class="img-container"><img src="${p.image}"></div>
+                    <div class="body">
+                        <h3>${p.title} #${p.id}</h3>
+                        <p><i class="fa-solid fa-location-dot"></i> ${p.loc}</p>
+                        <h2>₹ ${p.price}</h2>
+                        <a href="property-details.html?id=${p.id}" class="view-btn">View Details</a>
+                    </div>
+                    <button class="wish-btn ${isWished ? 'active' : ''}" onclick="toggleWish(event, ${p.id})">
+                        <i class="${isWished ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+                    </button>
+                </div>`;
+        }).join('');
+    }
+
+    function filterProperties() {
+        const query = document.getElementById("searchInput").value.trim().toLowerCase();
+        const filtered = properties.filter(p => p.id.toString() === query || p.title.toLowerCase().includes(query) || p.loc.toLowerCase().includes(query));
+        renderGrid(filtered);
+    }
+
+    async function toggleWish(e, id) {
+        const user = firebase.auth().currentUser;
+        if(!user) return alert("Please Login First!");
+        const docRef = firebase.firestore().collection("users").doc(user.uid).collection("wishlist").doc(id.toString());
+        if(userWishlistIds.includes(id.toString())){ 
+            await docRef.delete(); 
+        } else { 
+            await docRef.set(properties.find(x => x.id === id)); 
+        }
+    }
+
+    firebase.auth().onAuthStateChanged(user => {
+        if(user){ 
+            firebase.firestore().collection("users").doc(user.uid).collection("wishlist").onSnapshot(snap => { 
+                userWishlistIds = snap.docs.map(d => d.id); 
+                filterProperties(); 
+            });
+        } else { 
+            renderGrid(properties); 
+        }
+    });
+
+    renderGrid(properties);
+</script>
+</body>
+</html>

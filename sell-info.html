@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sell Property - DM Real Estate</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* --- Same Theme as Property Details - NO CHANGES --- */
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui;}
+body{background:#f6f8fc;color:#0b1324;overflow-x:hidden;}
+
+.orb{position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(90px);opacity:.55;z-index:0;}
+.orb.blue{background:#7aa2ff;top:-120px;left:-100px;}
+.orb.purple{background:#c77dff;bottom:-140px;right:-120px;}
+
+nav{position:sticky;top:0;background:rgba(255,255,255,0.85);backdrop-filter:blur(12px);display:flex;justify-content:space-between;align-items:center;padding:15px 5%;box-shadow:0 3px 15px rgba(0,0,0,.05);z-index:100;border-radius:12px;margin:15px 5%;}
+nav h2{font-weight:800;color:#0b1324;font-size:22px;}
+nav button{padding:8px 18px;border:none;border-radius:12px;background:linear-gradient(90deg,#5f7cff,#c77dff);color:white;cursor:pointer;font-weight:bold;font-size:14px; display:flex; align-items:center; gap:6px;}
+
+.container{max-width:800px;margin:30px auto;padding:0 5%; position: relative; z-index: 1;}
+.box{background:white;padding:30px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.05); border-top: 6px solid #2ecc71;}
+
+h1{font-weight: 800; margin-bottom: 20px;}
+.info-card{display:flex; gap:20px; margin-bottom:20px; padding:15px; border-radius:10px; background:#f8faff; border: 1px solid #eef2ff;}
+.info-card i{font-size:24px; color:#5f7cff; margin-top:5px;}
+.info-card h3{font-size:18px; margin-bottom:5px; color:#0b1324;}
+.info-card p{font-size:14px; color:#4a5568; line-height:1.5;}
+
+.contact-box{background:linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%); padding:25px; border-radius:12px; border:1px dashed #2ecc71; text-align:center; margin-top:30px;}
+.phone-display{font-size:24px; font-weight:800; color:#0b1324; margin:10px 0; letter-spacing:1px;}
+</style>
+</head>
+<body>
+
+<div class="orb blue"></div>
+<div class="orb purple"></div>
+
+<nav>
+  <h2>DM REAL ESTATE</h2>
+  <button onclick="window.location.href='home.html'"><i class="fa-solid fa-arrow-left"></i> Back</button>
+</nav>
+
+<div class="container">
+  <div class="box">
+    <h1>Selling Requirements</h1>
+    <p style="margin-bottom:25px; color:#666;">If you want to sell your property, please keep the following information ready to share with our broker:</p>
+
+    <div class="info-card">
+      <i class="fa-solid fa-file-invoice"></i>
+      <div>
+        <h3>1. Property Documents</h3>
+        <p>Make sure you have the Registry, Title Deed, and latest tax receipts ready for verification.</p>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <i class="fa-solid fa-camera"></i>
+      <div>
+        <h3>2. High-Quality Media</h3>
+        <p>Provide 5-10 clear photos of the interior, exterior, and the surrounding locality.</p>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <i class="fa-solid fa-tags"></i>
+      <div>
+        <h3>3. Pricing & Details</h3>
+        <p>Decide your final expected price and provide details like total Sq.Ft, age of property, and amenities.</p>
+      </div>
+    </div>
+
+    <div class="contact-box">
+      <p style="font-weight:600; color:#2ecc71;"><i class="fa-solid fa-user-check"></i> Contact Verified Broker for Listing</p>
+      <div class="phone-display">+91 98765 43210</div>
+      <p style="font-size:14px; color:#666;">Contact Person: <b>Mr. Deepak Maurya</b></p>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

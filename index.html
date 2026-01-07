@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DM Real Estate | Secure Access</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* AAPKA ASLI DESIGN - NO CHANGES */
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui;background:#f6f8fc;color:#0b1324;overflow-x:hidden;scroll-behavior:smooth;}
+.orb{position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(90px);opacity:.55;z-index:0;}
+.orb.blue{background:#7aa2ff;top:-120px;left:-100px}
+.orb.purple{background:#c77dff;bottom:-140px;right:-120px}
+.orb.gold{background:#ffd36a;top:40%;left:60%}
+section{position:relative;min-height:100vh;padding:80px;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;z-index:1;transition:opacity .8s ease, transform .8s ease;}
+.fade-out{opacity:0;transform:scale(.96)}
+@media(max-width:900px){section{grid-template-columns:1fr;padding:40px}}
+.brand{font-size:30px;font-weight:800;letter-spacing:3px;}
+h1{font-size:64px;margin:20px 0;line-height:1.05}
+h1 span{background:linear-gradient(90deg,#5f7cff,#c77dff);-webkit-background-clip:text;color:transparent;}
+.tagline{max-width:520px;font-size:18px;line-height:1.7;color:#4a5568;}
+.features{margin-top:50px;display:grid;grid-template-columns:repeat(2,1fr);gap:26px;}
+.feature{background:rgba(255,255,255,.6);backdrop-filter:blur(14px);padding:22px;border-radius:18px;box-shadow:0 20px 40px rgba(0,0,0,.06);font-size:15px;}
+.scene{perspective:1200px;display:flex;justify-content:center;align-items:center;}
+.cube{width:260px;height:260px;border-radius:26px;background:linear-gradient(135deg,#5f7cff,#c77dff);box-shadow:0 40px 100px rgba(0,0,0,.25);transform-style:preserve-3d;transition:.12s;}
+.cube::after{content:"DM";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:800;color:white;letter-spacing:4px;transform:translateZ(40px);}
+.card{max-width:380px;background:rgba(255,255,255,.65);backdrop-filter:blur(18px);padding:40px;border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.15); position: relative;}
+.input-group{position:relative;margin-top:18px}
+input{width:100%;padding:14px 44px 14px 14px;border-radius:12px;border:1px solid #ddd;font-size:14px;}
+.eye{position:absolute;right:14px;top:50%;transform:translateY(-50%);cursor:pointer;color:#888;}
+button{margin-top:20px;width:100%;padding:14px;border:none;border-radius:14px;font-weight:600;cursor:pointer;background:linear-gradient(90deg,#5f7cff,#c77dff);color:white;}
+.signup-btn {background: white; color: #5f7cff; border: 1px solid #5f7cff; margin-top: 10px;}
+.error{position: absolute; right: -220px; top: 50px; width: 200px; padding: 15px; background: white; color:#d11a2a; font-size:13px; font-weight: 600; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-left: 4px solid #d11a2a; opacity:0; pointer-events: none; transition:.4s; transform: translateX(-20px);}
+.error.show{opacity:1; transform: translateX(0);}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 50%{transform:translateX(6px)} 75%{transform:translateX(-4px)}}
+.scroll-top{position:absolute;top:40px;left:50px;font-size:32px;color:#5f7cff;cursor:pointer;animation:bounce 1.5s infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0)} 50%{transform:translateY(12px)}}
+.helper-text {margin-top: 20px; font-size: 12px; color: #666; text-align: center; line-height: 1.4;}
+</style>
+</head>
+
+<body>
+<div class="orb blue"></div><div class="orb purple"></div><div class="orb gold"></div>
+
+<section id="page">
+  <div class="scroll-top" id="scrollArrow"><i class="fa-solid fa-chevron-down"></i></div>
+  <div>
+    <div class="brand">DM REAL ESTATE</div>
+    <h1>Trusted<br><span>Real Estate Platform</span></h1>
+    <div class="tagline">Professional real-estate solutions built for buyers, sellers, investors and channel partners.</div>
+    <div class="features">
+      <div class="feature"><b>Buying & Selling</b><br>Residential & commercial properties</div>
+      <div class="feature"><b>AI Financial Bot</b><br>Instant loan assistance & financial relief</div>
+      <div class="feature"><b>Bank Assistance</b><br>Home loan support with SBI, HDFC & ICICI</div>
+      <div class="feature"><b>Investment Advisory</b><br>Guidance for high-return investments</div>
+    </div>
+  </div>
+  <div class="scene"><div class="cube" id="cube"></div></div>
+</section>
+
+<section>
+  <div><h1>Member<br><span>Login Access</span></h1><p class="tagline">Authorized users only</p></div>
+  <div class="card" id="loginCard">
+    <div class="error" id="errorMsg">Authentication failed</div>
+    <h2>Secure Access</h2>
+    <input id="email" placeholder="Email" type="email">
+    <div class="input-group">
+      <input id="password" type="password" placeholder="Password">
+      <i class="fa-solid fa-eye eye" id="eye"></i>
+    </div>
+    <button id="loginBtn" onclick="handleLogin()">Login</button>
+    <button onclick="registerUser()" class="signup-btn">Create New Account</button>
+    <p class="helper-text"><b>New here?</b> Please click on "Create New Account" first.</p>
+  </div>
+</section>
+
+<script>
+/* JS ANIMATIONS - NO CHANGES */
+const cube=document.getElementById("cube");
+const eye=document.getElementById("eye");
+const password=document.getElementById("password");
+const scrollArrow=document.getElementById("scrollArrow");
+const errorBox=document.getElementById("errorMsg");
+const loginCard=document.getElementById("loginCard");
+
+document.addEventListener("mousemove",e=>{
+  const x=(window.innerWidth/2-e.clientX)/20;
+  const y=(window.innerHeight/2-e.clientY)/20;
+  cube.style.transform=`rotateY(${x}deg) rotateX(${y}deg)`;
+});
+
+eye.onclick=()=>{
+  password.type=password.type==="password"?"text":"password";
+  eye.classList.toggle("fa-eye-slash");
+};
+
+scrollArrow.onclick=()=>{
+  document.querySelectorAll("section")[1].scrollIntoView({behavior:"smooth"});
+};
+
+function showError(msg) {
+    errorBox.innerText = msg;
+    errorBox.classList.add("show");
+    loginCard.classList.add("shake");
+    setTimeout(() => {
+        errorBox.classList.remove("show");
+        loginCard.classList.remove("shake");
+    }, 4000);
+}
+
+// REDIRECTION SET TO home.html
+function handleLogin() {
+    const email = document.getElementById('email').value;
+    const pass = document.getElementById('password').value;
+
+    if(!email || !pass) {
+        showError("Please enter all details");
+        return;
+    }
+
+    firebase.auth().signInWithEmailAndPassword(email, pass)
+    .then((userCredential) => {
+        // SUCCESS: Redirect to Marketplace (home.html)
+        window.location.href = "home.html";
+    })
+    .catch((error) => {
+        showError(error.message);
+    });
+}
+</script>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+<script src="firebase-logic.js"></script>
+</body>
+</html>
